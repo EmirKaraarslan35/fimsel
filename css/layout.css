@@ -1,0 +1,268 @@
+/* ===========================
+   Genel Ekran Yönetimi
+   =========================== */
+#app {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    overflow: hidden;
+}
+
+.screen {
+    width: 100%;
+    height: 100%;
+    display: none;
+    animation: fadeIn var(--transition-normal);
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* ===========================
+   1. Giriş Ekranı Düzeni
+   =========================== */
+#login-section {
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.login-bg {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=2070&auto=format&fit=crop') no-resolution center/cover;
+    z-index: -1;
+    filter: brightness(0.3) blur(2px);
+}
+
+.login-container {
+    width: 90%;
+    max-width: 400px;
+    padding: var(--spacing-xxl) var(--spacing-xl);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+}
+
+.login-container .logo h1 {
+    font-size: 3rem;
+    color: var(--color-primary);
+    text-shadow: var(--shadow-glow);
+    margin-bottom: var(--spacing-xs);
+    letter-spacing: 2px;
+}
+
+/* ===========================
+   2. Ana Ekran Düzeni (Dashboard)
+   =========================== */
+#main-section {
+    flex-direction: row;
+}
+
+/* Sidebar (PC) */
+.sidebar {
+    width: 260px;
+    background: var(--color-bg-panel);
+    border-right: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    padding: var(--spacing-lg);
+    z-index: 10;
+}
+
+.logo-small {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-xxl);
+    text-shadow: var(--shadow-glow);
+}
+
+.nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.nav-item {
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--border-radius-sm);
+    color: var(--color-text-muted);
+    font-weight: 500;
+    transition: all var(--transition-fast);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.nav-item:hover, .nav-item.active {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--color-text);
+}
+
+.nav-item.active {
+    border-left: 4px solid var(--color-primary);
+}
+
+/* Main Content Area */
+.content-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--color-bg);
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-lg) var(--spacing-xl);
+    background: rgba(15, 15, 17, 0.8);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.page-content {
+    display: none;
+    padding: var(--spacing-xl);
+    animation: fadeIn var(--transition-fast);
+}
+
+.page-content.active-page {
+    display: block;
+}
+
+/* ===========================
+   Responsive Design
+   =========================== */
+@media (max-width: 768px) {
+    #main-section {
+        flex-direction: column-reverse; /* Sidebar goes bottom */
+    }
+    
+    .sidebar {
+        width: 100%;
+        height: 70px;
+        flex-direction: row;
+        border-right: none;
+        border-top: 1px solid var(--color-border);
+        padding: 0;
+        justify-content: space-around;
+        align-items: center;
+        background: var(--color-bg-panel);
+        backdrop-filter: blur(15px);
+        position: fixed;
+        bottom: 0;
+        z-index: 100;
+    }
+
+    .logo-small {
+        display: none; /* Hide logo in bottom nav */
+    }
+
+    .user-profile {
+        display: none; /* Hide profile in bottom nav */
+    }
+
+    .nav-links {
+        flex-direction: row;
+        width: 100%;
+        justify-content: space-around;
+        align-items: center;
+        margin: 0;
+        padding: 0;
+    }
+
+    .nav-item {
+        flex-direction: column;
+        gap: 4px;
+        padding: var(--spacing-xs);
+        font-size: 0.75rem;
+        border-left: none;
+        border-bottom: 2px solid transparent;
+        border-radius: 0;
+    }
+
+    .nav-item.active {
+        border-left: none;
+        border-bottom: 2px solid var(--color-primary);
+        background: transparent;
+    }
+    
+    .content-area {
+        margin-bottom: 70px; /* Space for bottom nav */
+    }
+    
+    .top-bar {
+        padding: var(--spacing-md);
+    }
+}
+
+/* ===========================
+   3. İstatistikler & Planlar
+   =========================== */
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-xl);
+    margin-top: var(--spacing-lg);
+}
+
+.stat-box {
+    padding: var(--spacing-lg);
+    text-align: center;
+}
+
+.stat-box h3 {
+    margin-bottom: var(--spacing-md);
+    color: var(--color-primary);
+}
+
+.calendar-layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: var(--spacing-xl);
+    margin-top: var(--spacing-lg);
+    align-items: start;
+}
+
+.calendar-container {
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-md);
+    display: flex;
+    justify-content: center;
+}
+
+.planned-movies-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+/* Flatpickr Özelleştirme */
+.flatpickr-calendar {
+    background: transparent !important;
+    box-shadow: none !important;
+    font-family: var(--font-main) !important;
+}
+.flatpickr-day.selected {
+    background: var(--color-primary) !important;
+    border-color: var(--color-primary) !important;
+}
+
+@media (max-width: 768px) {
+    .calendar-layout {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FİMSEL - Ortak Film Panosu</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- PWA & Mobile -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#09090b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="assets/icon.jpg">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/variables.css?v=4">
+    <link rel="stylesheet" href="css/base.css?v=4">
+    <link rel="stylesheet" href="css/layout.css?v=4">
+    <link rel="stylesheet" href="css/components.css?v=4">
+    <link rel="stylesheet" href="css/animations.css?v=4">
+    <link rel="stylesheet" href="css/wheel.css?v=4">
+    <link rel="stylesheet" href="css/themes.css?v=4">
+    <!-- Chart -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body data-theme="classic">
+    <div id="app">
+        <!-- 1. GİRİŞ EKRANI -->
+        <section id="login-section" class="screen active">
+            <div class="login-container glass-panel">
+                <div class="logo">
+                    <h1>FİMSEL</h1>
+                    <p>Ortak Film Dünyanız</p>
+                </div>
+                
+                <div class="profile-selection" style="display: block; animation: fadeIn 0.5s ease;">
+                    <h2>Kim İzliyor?</h2>
+                    <div class="profiles">
+                        <div class="profile-card" data-profile="partner1">
+                            <div class="avatar">👨🏻</div>
+                            <span>Emir</span>
+                        </div>
+                        <div class="profile-card" data-profile="partner2">
+                            <div class="avatar">👩🏻</div>
+                            <span>Özi</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="login-bg"></div>
+        </section>
+
+        <!-- 2. ANA EKRAN (Giriş yaptıktan sonra görünecek) -->
+        <section id="main-section" class="screen">
+            <aside class="sidebar">
+                <div class="logo-small">🎬 FİMSEL</div>
+                
+                <!-- Profil Bilgisi -->
+                <div class="user-profile">
+                    <div class="avatar-small" id="nav-avatar"></div>
+                </div>
+
+                <!-- Navigasyon -->
+                <ul class="nav-links">
+                    <li class="nav-item active" data-target="home-page"><span class="icon">🎬</span> Panom</li>
+                    <li class="nav-item" data-target="wheel-page"><span class="icon">🎡</span> Çarkıfelek</li>
+                    <li class="nav-item" data-target="plans-page"><span class="icon">📅</span> Planlar</li>
+                    <li class="nav-item" data-target="stats-page"><span class="icon">📊</span> İstatistik</li>
+                    <li class="nav-item" data-target="settings-page"><span class="icon">⚙️</span> Ayarlar</li>
+                    <li class="nav-item" id="logout-btn" style="color: #ff4b2b; margin-top: auto;"><span class="icon">🚪</span> Çıkış</li>
+                </ul>
+            </aside>
+            
+            <main class="content-area">
+                <header class="top-bar">
+                    <div class="search-bar">
+                        <span class="icon">🔍</span>
+                        <input type="text" id="search-input" placeholder="Film ara (örn: Inception)..." autocomplete="off">
+                        <div class="search-results" id="search-results" style="display: none;">
+                            <!-- Sonuçlar buraya -->
+                        </div>
+                    </div>
+                    <div class="user-info">
+                        <span class="active-profile-name">Emir</span>
+                        <div class="active-avatar">👨🏻</div>
+                    </div>
+                </header>
+                
+                <div class="page-content active-page" id="home-page">
+                    <!-- Hoş Geldin Banner -->
+                    <div class="welcome-banner" id="welcome-banner"></div>
+
+                    <!-- Kaynak Filtreleri (Filmlerim / Ortak Liste) -->
+                    <div class="source-filters" id="source-filters">
+                        <button class="source-btn active" data-source="mine">🎬 Filmlerim</button>
+                        <button class="source-btn" data-source="all">👥 Ortak Liste</button>
+                    </div>
+
+                    <!-- Durum Filtreleri -->
+                    <div class="filters">
+                        <button class="filter-btn active" data-filter="all">Tümü</button>
+                        <button class="filter-btn" data-filter="unwatched">İzlenmedi</button>
+                        <button class="filter-btn" data-filter="watched">İzlendi</button>
+                        <button class="filter-btn" data-filter="re-watch">Tekrar İzle</button>
+                    </div>
+
+                    <!-- Film Grid -->
+                    <div class="movie-grid" id="movie-grid">
+                        <!-- Kartlar JS ile eklenecek -->
+                    </div>
+                </div>
+
+                <!-- ÇARKIFELEK SAYFASI -->
+                <div class="page-content" id="wheel-page">
+                    <canvas id="confetti-canvas"></canvas>
+                    <h2>Ne İzlesek Çarkı</h2>
+                    
+                    <div class="wheel-modes" style="display: flex; justify-content: center; gap: 10px; margin-bottom: 20px;">
+                        <button class="btn btn-primary active" id="mode-all-btn">Tüm İzlenmeyenler</button>
+                        <button class="btn" id="mode-custom-btn" style="background: rgba(255,255,255,0.1);">Özel Adaylar</button>
+                    </div>
+
+                    <div id="custom-candidates-panel" class="glass-panel" style="display: none; margin-bottom: 20px; max-height: 200px; overflow-y: auto;">
+                        <h4 style="margin-bottom: 10px; text-align: center;">Çarka Girmesini İstediğiniz Filmleri Seçin</h4>
+                        <div id="candidates-list" style="display: flex; flex-direction: column; gap: 8px;">
+                            <!-- JS ile dolacak -->
+                        </div>
+                    </div>
+
+                    <div class="wheel-container">
+                        <canvas id="wheel-canvas" width="600" height="600"></canvas>
+                        <div class="wheel-pointer"></div>
+                        <button id="spin-btn" class="spin-center-btn">Çevir</button>
+                    </div>
+                    <div class="wheel-backdrop" id="wheel-backdrop"></div>
+                    <div id="wheel-result" class="glass-panel">
+                        <h3>Kazanan Film!</h3>
+                        <img src="" alt="Kazanan">
+                        <br>
+                        <button class="btn-start-movie" id="close-result-btn">Süper, Tamam!</button>
+                    </div>
+                </div>
+
+                <!-- PLANLAR (TAKVİM) SAYFASI -->
+                <div class="page-content" id="plans-page">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h2>Film Planlarımız 📅</h2>
+                        <div class="calendar-header-controls">
+                            <button id="prev-month-btn" class="btn-like">◀</button>
+                            <h3 id="current-month-label" style="min-width: 150px; text-align: center;">Temmuz 2026</h3>
+                            <button id="next-month-btn" class="btn-like">▶</button>
+                        </div>
+                    </div>
+                    
+                    <div class="full-calendar glass-panel">
+                        <div class="calendar-days-header">
+                            <div>Pzt</div><div>Sal</div><div>Çar</div><div>Per</div><div>Cum</div><div>Cmt</div><div>Paz</div>
+                        </div>
+                        <div class="calendar-grid" id="calendar-grid">
+                            <!-- JS ile oluşturulacak -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- İSTATİSTİK SAYFASI -->
+                <div class="page-content" id="stats-page">
+                    <h2>İstatistiklerimiz 📊</h2>
+                    <div class="stats-container">
+                        <div class="stat-box glass-panel">
+                            <h3>Tür Dağılımı</h3>
+                            <canvas id="genreChart"></canvas>
+                        </div>
+                        <div class="stat-box glass-panel">
+                            <h3>Ortalama Puanlar</h3>
+                            <canvas id="scoreChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AYARLAR SAYFASI -->
+                <div class="page-content" id="settings-page">
+                    <h2>Ayarlar ⚙️</h2>
+                    <div class="settings-container" style="max-width: 600px; margin: 0 auto;">
+                        <div class="glass-panel" style="padding: 20px; margin-bottom: 20px;">
+                            <h3 style="margin-bottom: 15px; color: var(--color-primary); border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">Bildirim Tercihleri</h3>
+                            
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                                <span style="font-size: 0.95rem;">Randevu ve Saat Bildirimleri</span>
+                                <input type="checkbox" id="setting-notify-plan" checked style="width: 20px; height: 20px; accent-color: var(--color-primary);">
+                            </div>
+                            
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span style="font-size: 0.95rem;">Film Beğeni ve Puanlama Bildirimleri</span>
+                                <input type="checkbox" id="setting-notify-action" checked style="width: 20px; height: 20px; accent-color: var(--color-primary);">
+                            </div>
+                        </div>
+
+                        <div class="glass-panel" style="padding: 20px;">
+                            <h3 style="margin-bottom: 15px; color: var(--color-primary); border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">Görünüm</h3>
+                            
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span style="font-size: 0.95rem;">Gece Modu (Dark Mode)</span>
+                                <input type="checkbox" checked disabled style="width: 20px; height: 20px; accent-color: var(--color-primary);">
+                            </div>
+                            <small style="color: var(--color-text-muted); display: block; margin-top: 5px;">FİMSEL özel karanlık teması her zaman açıktır.</small>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </section>
+    </div>
+
+    <!-- 3. FİLM DETAY MODALI -->
+    <div class="modal-backdrop" id="movie-modal" style="display: none;">
+        <div class="modal-content glass-panel">
+            <button class="modal-close" id="modal-close">&times;</button>
+            <div class="modal-body" id="modal-body">
+                <!-- İçerik JS ile dolacak -->
+            </div>
+        </div>
+    </div>
+
+    <!-- CALENDAR EVENT MODAL -->
+    <div class="modal-backdrop" id="event-modal" style="display:none; z-index: 1050;">
+        <div class="modal-content" style="max-width: 400px; padding: var(--spacing-xl);">
+            <button class="modal-close" id="event-modal-close">&times;</button>
+            <div id="event-modal-body">
+                <h3 style="margin-bottom: var(--spacing-md); color: var(--color-primary);" id="event-modal-title">Randevu Oluştur</h3>
+                
+                <div id="existing-events-container" style="margin-bottom: 20px; display: none;">
+                    <h4 style="color: var(--color-text-muted); font-size: 0.9rem; margin-bottom: 10px;">Bugünün Planları:</h4>
+                    <div id="existing-events-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
+                    <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 15px 0;">
+                </div>
+
+                <input type="hidden" id="event-date-hidden">
+                
+                <div style="margin-bottom: var(--spacing-md);">
+                    <label style="color:var(--color-text-muted); font-size: 0.9rem;">Saat Seç (İsteğe Bağlı):</label><br>
+                    <input type="time" id="event-time-select" style="width: 100%; padding: 8px; background: rgba(0,0,0,0.5); color: #fff; border: 1px solid var(--color-border); border-radius: 4px; margin-top: 5px;">
+                </div>
+
+                <div style="margin-bottom: var(--spacing-lg);">
+                    <label style="color:var(--color-text-muted); font-size: 0.9rem;">Hangi Filmi İzliyoruz?</label><br>
+                    <select id="event-movie-select" style="width: 100%; padding: 8px; background: rgba(0,0,0,0.5); color: #fff; border: 1px solid var(--color-border); border-radius: 4px; margin-top: 5px;">
+                        <!-- JS ile İzlenmemiş filmler doldurulacak -->
+                    </select>
+                </div>
+
+                <button class="btn btn-primary" style="width: 100%;" id="btn-save-event">Planı Kaydet</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST BİLDİRİM ALANI -->
+    <div id="toast-container" style="position: fixed; top: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px;"></div>
+
+    <!-- OneSignal SDK -->
+    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+
+    <!-- Scripts -->
+    <script type="module" src="js/app.js?v=6"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js?v=6')
+                    .then(reg => console.log('Service Worker registered'))
+                    .catch(err => console.log('Service Worker registration failed:', err));
+            });
+        }
+    </script>
+</body>
+</html>

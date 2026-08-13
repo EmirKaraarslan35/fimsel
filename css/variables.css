@@ -1,0 +1,58 @@
+:root {
+    /* Base Font Stack */
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Inter', sans-serif;
+
+    /* Base Dimensions */
+    --border-radius-sm: 8px;
+    --border-radius-md: 12px;
+    --border-radius-lg: 20px;
+    --border-radius-pill: 9999px;
+
+    /* Spacing */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+    --spacing-xxl: 48px;
+
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Default Theme: Classic Cinema Premium */
+[data-theme="classic"] {
+    --color-bg: #09090b; /* Daha derin bir siyah */
+    --color-bg-panel: rgba(255, 255, 255, 0.03);
+    --color-primary: #e50914; /* Cinema Red */
+    --color-primary-hover: #f40612;
+    --color-accent: #ffd700; /* Gold */
+    --color-text: #ffffff;
+    --color-text-muted: #a1a1aa;
+    --color-border: rgba(255, 255, 255, 0.08);
+    
+    --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.6);
+    --shadow-glow: 0 0 25px rgba(229, 9, 20, 0.3);
+    
+    --glass-bg: rgba(9, 9, 11, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-blur: blur(24px);
+}
+
+/* Romantik Tema (Sonra themes.css'e de eklenebilir ama template olsun) */
+[data-theme="romantic"] {
+    --color-bg: #1a0b14;
+    --color-bg-panel: rgba(45, 18, 35, 0.7);
+    --color-primary: #ff6b9d;
+    --color-primary-hover: #e85085;
+    --color-accent: #c471ed;
+    --color-text: #ffffff;
+    --color-text-muted: #ffb8d2;
+    --color-border: rgba(255, 107, 157, 0.2);
+    
+    --shadow-glow: 0 0 20px rgba(255, 107, 157, 0.4);
+}
